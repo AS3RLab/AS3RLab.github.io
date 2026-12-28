@@ -149,6 +149,7 @@ details[open] > summary .icon { transform: rotate(180deg); }
 .lab-photo a { cursor: zoom-in; outline-offset: -3px; }
 [data-theme="dark"] main img { outline: 1px solid var(--rule); outline-offset: -1px; }
 .lab-photo img, .event-photo img, .portrait { display: block; width: 100%; height: auto; }
+.lab-photo img { aspect-ratio: 1024 / 424; object-fit: cover; object-position: center 66%; }
 .lab-photo figcaption { font-size: 13px; padding: 10px 0 3px; color: var(--muted); }
 .js .lab-gallery:has(.photo-controls) figcaption { padding-right: 108px; }
 .photo-controls { position: absolute; right: -6px; bottom: -5px; display: flex; align-items: center; color: var(--text); font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -354,44 +355,65 @@ details[open] > summary .icon { transform: rotate(180deg); }
 .semester-list li:not(:last-child) { margin-right: .28em; }
 .semester-list li:not(:last-child) time::after { content: ","; }
 #by-course summary { min-height: 30px; }
-/* Put the photos next to their subjects, in the same order at every width. */
-.student-life { margin-block: 15px 20px; }
-.student-stories { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px 4%; }
-.student-life .event-photos { margin-bottom: 14px; }
-.event-photo { display: block; cursor: zoom-in; }
-.event-photos:not(.photo-set) { max-width: 360px; }
-.photo-set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: center; }
-@media (min-width: 681px) {
-  .photo-set:not(:has(> :nth-child(4))) { display: flex; }
+/* Activity albums and news */
+.student-life {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-block: 18px 30px;
 }
-.photo-set .event-photo { flex: var(--ratio) 1 0%; min-width: 0; }
-.viewer { padding: 0; border: none; background: var(--paper); color: var(--text); max-width: 96vw; }
-.viewer::backdrop { background: rgb(10 16 26 / 80%); }
-body:has(.viewer[open]) { overflow: hidden; }
-.viewer-image img { display: block; width: auto; height: auto; max-width: 95vw; max-height: calc(90dvh - 52px); }
-.viewer-tools { display: flex; align-items: center; padding-inline: 4px; font-size: 14px; }
-.viewer-tools button { display: grid; place-items: center; min-width: 44px; height: 44px; outline-offset: -3px; }
-.viewer-tools [data-step="-1"] .icon { transform: rotate(180deg); }
-.close-viewer { margin-left: auto; padding-inline: 10px; }
-.student-life h2 { font: 600 23px/1.25 var(--heading); }
-.event p, .talks-intro { font-size: 15px; line-height: 1.54; text-wrap: pretty; }
-.event p { margin-top: 5px; }
-.talks-intro { margin-top: 9px; }
-.report { display: flex; align-items: center; padding-block: 15px; gap: 2.6%; }
-.report .event-photos { flex: 0 0 23%; }
-.report:has(.photo-set) { display: block; }
-.report .photo-set { margin-bottom: 12px; }
+.event-photo { display: block; position: relative; cursor: zoom-in; outline-offset: 3px; }
+.event-photo img { aspect-ratio: 8 / 5; object-fit: cover; object-position: center 60%; }
+.photo-count {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  right: 9px;
+  bottom: 9px;
+  background: rgb(12 19 29 / 82%);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.photo-index { font-size: 14px; margin-top: 6px; }
+.photo-index a { display: block; }
+.album h2 { font-size: 23px; }
+.album .event-photos { margin-bottom: 12px; }
+.event p { margin-top: 5px; font-size: 14.5px; line-height: 1.55; text-wrap: pretty; }
+.report {
+  display: grid;
+  grid-template-columns: 16% minmax(0, 1fr) 19%;
+  gap: 0 2.5%;
+  padding-block: 18px;
+}
 .report + .report { border-top: 1px solid var(--rule); }
-.byline { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 16px; margin-bottom: 5px; color: var(--muted); font-size: 14px; }
-.byline strong { color: var(--ink); font-weight: 600; }
-.event time { color: var(--brand); font-size: 13px; font-weight: 590; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.report:last-child { padding-bottom: 0; }
+.past-news { border-top: 1px solid var(--rule); padding-top: 12px; font-size: 14px; }
+.report .event-photos { align-self: center; }
+.byline { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 13px; }
+.byline time { color: var(--brand); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .report h3 { font-size: 17px; text-wrap: pretty; }
 .event :is(h2, h3) a { color: var(--title); }
 .event :is(h2, h3) [lang] { font-family: Inter, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: .96em; color: inherit; margin: 0; }
-.event small { font-size: 13px; color: var(--muted); }
-.event .icon { width: .9em; height: .9em; vertical-align: -.08em; }
-.activities section + section:not(#talks) { margin-top: 12px; }
-.activities section:last-child .report:last-child { padding-bottom: 0; }
+.event small, .event .speaker { font-size: 13.5px; color: var(--muted); }
+.speaker strong { color: var(--ink); font-weight: 600; }
+.event .icon { width: .98em; height: .98em; vertical-align: -.08em; }
+
+/* Shared, on-demand photo viewer */
+.viewer { padding: 0; border: 0; width: min(96vw, 1024px); max-width: 96vw; max-height: 96dvh; background: var(--paper); color: var(--text); }
+.viewer::backdrop { background: rgb(8 14 22 / 84%); }
+body:has(.viewer[open]) { overflow: hidden; }
+.viewer-image { background: #0b0f14; }
+.viewer-image img { display: block; width: 100%; max-height: calc(94dvh - 82px); object-fit: contain; touch-action: pan-y pinch-zoom; }
+.viewer-tools, .viewer-nav { display: flex; align-items: center; }
+.viewer-tools { gap: 5px 18px; padding: 4px 8px; font-size: 14px; }
+.viewer-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.viewer-tools button { display: grid; place-items: center; min-width: 44px; min-height: 44px; outline-offset: -3px; }
+.viewer-tools [data-step="-1"] .icon { transform: rotate(180deg); }
+.close-viewer { margin-left: auto; padding-inline: 10px; }
 footer { padding-block: 14px 18px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
 footer, .footer-links { display: flex; justify-content: space-between; gap: 10px; }
 address { font-style: normal; }
@@ -407,7 +429,8 @@ address a { display: inline-block; margin: 2px 12px 0 0; }
   #navigation { gap: 16px; }
   #theme { margin-left: 10px; }
   .lab-details { grid-template-columns: 59% 37%; column-gap: 4%; }
-  .event p, .talks-intro { font-size: 14.5px; }
+  .student-life { gap: 16px; }
+  .album h2 { font-size: 21px; }
   .lab-feature { grid-template-columns: 52% minmax(0, 1fr); }
   .lab-feature .lab-gallery { align-self: center; }
   .lab-lead p { font-size: 13px; }
@@ -452,17 +475,25 @@ address a { display: inline-block; margin: 2px 12px 0 0; }
   .home, .content { padding-block: 17px 22px; }
   .home { gap: 22px; }
   .activities .page-heading { align-items: center; }
-  .student-stories { grid-template-columns: 1fr; }
-  .report { display: block; }
-  .student-life { margin-block: 12px 18px; }
-  .student-life h2 { font-size: 21px; }
-  .report { padding-block: 13px; }
-  .event-photos:not(.photo-set) { margin: 0 auto 10px; max-width: 460px; }
-  .photo-set { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-  .photo-set:has(> :last-child:nth-child(odd)) > :first-child { grid-column: 1 / -1; }
+  .student-life { grid-template-columns: 1fr; margin-block: 18px 24px; }
+  .album { display: grid; grid-template-columns: min(36%, 172px) minmax(0, 1fr); align-items: start; gap: 14px; }
+  .album .event-photos { margin: 0; }
+  .album > div:only-child { grid-column: 1 / -1; }
+  .album .event-photo img { aspect-ratio: 6 / 5; }
+  .album h2 { font-size: 20px; }
+  .album p { font-size: 13.5px; line-height: 1.45; }
+  .photo-count { bottom: 5px; right: 5px; font-size: 11.5px; padding: 2px 5px; }
+  .report { grid-template-columns: minmax(0, 1fr) 28%; gap: 6px 12px; padding-block: 16px; }
+  .report .byline { grid-column: 1 / -1; flex-direction: row; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .story { grid-column: 1 / -1; }
+  .report .event-photos { grid-area: 2 / 2; align-self: start; }
+  .report .event-photo img { aspect-ratio: 4 / 3; }
+  .report:has(.event-photos) .story { display: contents; }
+  .story p, .story small { grid-column: 1 / -1; margin-top: 0; }
   .report h3 { font-size: 16px; }
-  .byline { font-size: 13.5px; }
-  .byline time { flex-basis: 100%; }
+  .viewer-tools { flex-wrap: wrap; }
+  .viewer-caption { order: -1; flex: 1 0 100%; padding: 6px 8px 0; }
+  .viewer-image img { max-height: calc(94dvh - 120px); }
   .teaching .page-heading { margin-bottom: 18px; }
   .course-search { display: grid; gap: 4px; margin-bottom: 8px; }
   .course-search input { font-size: 16px; }
@@ -483,7 +514,8 @@ address a { display: inline-block; margin: 2px 12px 0 0; }
   .lab-feature .lab-gallery { align-self: stretch; }
   .lab-feature { display: flex; flex-direction: column; align-items: stretch; gap: 13px; }
   .lab-intro h1 { font-size: clamp(26px, 7.5vw, 33px); margin-bottom: 13px; }
-  .lab-photo figcaption { font-size: 12px; }
+  .lab-photo img { aspect-ratio: 1024 / 424; object-fit: cover; object-position: center 66%; }
+.lab-photo figcaption { font-size: 12px; }
   .photo-controls { bottom: -6px; }
   .recruitment { grid-template-columns: minmax(0, 1fr); margin-top: 14px; padding: 12px 14px; }
   .recruitment h2 { font-size: 21px; }

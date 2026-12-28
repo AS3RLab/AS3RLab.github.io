@@ -138,39 +138,55 @@ root.classList.add('js');
 // The original image links still work without dialog support or JavaScript.
 function setupViewer(dialog) {
   if (!dialog?.showModal) return;
-  const image = new Image();
-  const counter = dialog.querySelector('[role="status"]');
+  const image = dialog.querySelector('img');
+  const counter = dialog.querySelector('.viewer-count');
+  const caption = dialog.querySelector('.viewer-caption');
+  const nav = dialog.querySelector('.viewer-nav');
   let photos;
   let index;
   function show(next) {
     index = (next + photos.length) % photos.length;
-    const current = photos[index];
-    image.alt = current.alt;
-    image.src = current.src;
+    const link = photos[index];
+    image.alt = link.dataset.alt || link.querySelector('img').alt;
+    image.src = link.href;
     counter.textContent = (index + 1) + ' / ' + photos.length;
-    counter.setAttribute('aria-label', counter.textContent + ' ' + current.alt);
+    caption.textContent = link.dataset.caption;
   }
   document.querySelectorAll('.photo-set').forEach(group => {
-    const items = [...group.querySelectorAll('img')];
-    items.forEach((item, n) => {
-      item.parentElement.addEventListener('click', event => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        photos = items;
-        show(n);
-        dialog.querySelector('.viewer-image').append(image);
-        dialog.showModal();
-      });
+    const links = [...group.querySelectorAll('a[data-caption]')];
+    const list = group.querySelector('.photo-index');
+    if (list) list.hidden = true;
+    for (const link of links) link.setAttribute('aria-haspopup', 'dialog');
+    group.addEventListener('click', event => {
+      const link = event.target.closest('a[data-caption]');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      photos = links;
+      nav.hidden = photos.length < 2;
+      show(links.indexOf(link));
+      dialog.showModal();
     });
   });
-  dialog.querySelectorAll('[data-step]').forEach(button => {
+  nav.querySelectorAll('[data-step]').forEach(button => {
     button.addEventListener('click', () => show(index + Number(button.dataset.step)));
   });
   dialog.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft') show(index - 1);
     if (event.key === 'ArrowRight') show(index + 1);
   });
-  dialog.addEventListener('close', () => image.remove());
+  let start;
+  image.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive: true});
+  image.addEventListener('touchcancel', () => { start = null; });
+  image.addEventListener('touchend', event => {
+    if (!start || event.touches.length) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.5)) show(index + (dx < 0 ? 1 : -1));
+    start = null;
+  });
+  dialog.addEventListener('close', () => image.removeAttribute('src'));
   dialog.querySelector('.close-viewer').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();

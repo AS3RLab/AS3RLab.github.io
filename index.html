@@ -21,8 +21,8 @@
       if (localStorage.getItem('as3r-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=26">
-  <script src="/assets/site.js?v=22" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=27">
+  <script src="/assets/site.js?v=23" defer></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
@@ -64,25 +64,31 @@ Teaching        </a>
         <p><a href="/members/#supervisor">Prof. Yuqi Chen</a> leads the lab at the <a href="https://ssc.sist.shanghaitech.edu.cn/">Systems and Security Center</a>, <a href="https://sist.shanghaitech.edu.cn/">School of Information Science and Technology</a>, ShanghaiTech University.</p>
       </div>
 <section class="lab-gallery" aria-label="Lab photos">
-  <div class="photo-strip">
+  <div class="photo-strip photo-set">
     <figure class="lab-photo">
-      <a href="/assets/img/robot-arms.jpg" aria-label="Open full-size photo of Robotic arm testbeds">
+      <a data-caption="Robotic arm testbeds" href="/assets/img/robot-arms.jpg" aria-label="Open full-size photo of Robotic arm testbeds">
         <img src="/assets/img/robot-arms.jpg" width="1024" height="424" alt="Two robotic arms in separate safety enclosures at AS3R Lab">
       </a>
       <figcaption>Robotic arm testbeds</figcaption>
     </figure>
     <figure class="lab-photo">
-      <a href="/assets/img/printing.jpg" aria-label="Open full-size photo of 3D printers and workstations">
-        <img src="/assets/img/printing.jpg" width="1024" height="424" alt="Two 3D printers with filament spools and adjacent workstations">
+      <a data-caption="3D printers and workstations" href="/assets/img/printing.jpg" aria-label="Open full-size photo of 3D printers and workstations">
+        <img src="/assets/img/printing.jpg" width="1024" height="424" alt="Two 3D printers with filament spools and adjacent workstations" loading="lazy">
       </a>
       <figcaption>3D printers and workstations</figcaption>
+    </figure>
+    <figure class="lab-photo">
+      <a data-caption="Student workspace" href="/assets/img/student-workspace.jpg" aria-label="Open full-size photo of Student workspace">
+        <img src="/assets/img/student-workspace.jpg" width="1024" height="768" alt="Rows of desks and monitors in the shared student office." loading="lazy">
+      </a>
+      <figcaption>Student workspace</figcaption>
     </figure>
   </div>
   <div class="photo-controls js-only">
     <button type="button" aria-label="Previous photo" data-step="-1"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
 <path d="M4 12h16m-7-7 7 7-7 7"/>
 </svg></button>
-    <span role="status" aria-atomic="true">1 / 2</span>
+    <span role="status" aria-atomic="true">1 / 3</span>
     <button type="button" aria-label="Next photo" data-step="1"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
 <path d="M4 12h16m-7-7 7 7-7 7"/>
 </svg></button>
@@ -110,11 +116,11 @@ Teaching        </a>
         <div class="training">
           <div>
             <h3>Mentoring and facilities</h3>
-            <p>Students shape their own research questions with their advisor and have access to high-performance computing and robotic testbeds.</p>
+            <p>Students develop research questions with their advisor and use the lab’s <a href="/activities/#student-life">computing and robotics facilities</a>.</p>
           </div>
           <div>
             <h3>Academic exchange</h3>
-            <p>Students lead <a href="/activities/">lab seminars</a>, meet visiting researchers and receive support to present their work at conferences such as ASE and ICSE.</p>
+            <p>Students lead seminars, meet visiting researchers and receive support to present their work at conferences such as ASE and ICSE.</p>
           </div>
           <div>
             <h3>Other openings</h3>
@@ -206,6 +212,22 @@ Teaching        </a>
   </section>
 </div>
   </main>
+<dialog class="viewer" aria-label="Photo viewer">
+  <div class="viewer-image"><img alt=""></div>
+  <div class="viewer-tools">
+    <div class="viewer-nav">
+      <button type="button" data-step="-1" aria-label="Previous photo"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M4 12h16m-7-7 7 7-7 7"/>
+</svg></button>
+      <span class="viewer-count"></span>
+      <button type="button" data-step="1" aria-label="Next photo"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M4 12h16m-7-7 7 7-7 7"/>
+</svg></button>
+    </div>
+    <span class="viewer-caption" role="status" aria-atomic="true"></span>
+    <button type="button" class="close-viewer" autofocus>Close</button>
+  </div>
+</dialog>
   <footer class="wrap" id="contact" aria-label="Contact">
     <address id="contact-information">
       <strong>AS3R Lab · ShanghaiTech University</strong>
