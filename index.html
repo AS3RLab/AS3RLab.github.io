@@ -21,8 +21,8 @@
       if (localStorage.getItem('as3r-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=27">
-  <script src="/assets/site.js?v=23" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=28">
+  <script src="/assets/site.js?v=24" defer></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
@@ -41,7 +41,7 @@ Members        </a>
           <span class="wide-label">Publications</span><span class="short-label">Papers</span>
         </a>
         <a href="/activities/">
-Activities        </a>
+Lab life        </a>
         <a href="/teaching/">
 Teaching        </a>
       </nav>
@@ -63,32 +63,50 @@ Teaching        </a>
         <p>We study the safety and security of AI agents, robots and cyber-physical systems.</p>
         <p><a href="/members/#supervisor">Prof. Yuqi Chen</a> leads the lab at the <a href="https://ssc.sist.shanghaitech.edu.cn/">Systems and Security Center</a>, <a href="https://sist.shanghaitech.edu.cn/">School of Information Science and Technology</a>, ShanghaiTech University.</p>
       </div>
-<section class="lab-gallery" aria-label="Lab photos">
+<section id="facilities" class="lab-gallery" aria-label="Lab photos">
   <div class="photo-strip photo-set">
     <figure class="lab-photo">
       <a data-caption="Robotic arm testbeds" href="/assets/img/robot-arms.jpg" aria-label="Open full-size photo of Robotic arm testbeds">
-        <img src="/assets/img/robot-arms.jpg" width="1024" height="424" alt="Two robotic arms in separate safety enclosures at AS3R Lab">
+        <img src="/assets/img/robot-arms.jpg" width="1024" height="768" alt="Two robotic arms in separate safety enclosures at AS3R Lab">
+        <span class="expand-photo"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+</svg></span>
       </a>
       <figcaption>Robotic arm testbeds</figcaption>
     </figure>
     <figure class="lab-photo">
       <a data-caption="3D printers and workstations" href="/assets/img/printing.jpg" aria-label="Open full-size photo of 3D printers and workstations">
-        <img src="/assets/img/printing.jpg" width="1024" height="424" alt="Two 3D printers with filament spools and adjacent workstations" loading="lazy">
+        <img src="/assets/img/printing.jpg" width="1024" height="768" alt="Two 3D printers with filament spools and adjacent workstations" loading="lazy">
+        <span class="expand-photo"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+</svg></span>
       </a>
       <figcaption>3D printers and workstations</figcaption>
     </figure>
     <figure class="lab-photo">
       <a data-caption="Student workspace" href="/assets/img/student-workspace.jpg" aria-label="Open full-size photo of Student workspace">
         <img src="/assets/img/student-workspace.jpg" width="1024" height="768" alt="Rows of desks and monitors in the shared student office." loading="lazy">
+        <span class="expand-photo"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+</svg></span>
       </a>
       <figcaption>Student workspace</figcaption>
+    </figure>
+    <figure class="lab-photo">
+      <a data-caption="High-performance servers" href="/assets/img/high-performance-servers.jpg" aria-label="Open full-size photo of High-performance servers">
+        <img src="/assets/img/high-performance-servers.jpg" width="1024" height="768" alt="A row of server racks in the computing facility at ShanghaiTech." loading="lazy">
+        <span class="expand-photo"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+</svg></span>
+      </a>
+      <figcaption>High-performance servers</figcaption>
     </figure>
   </div>
   <div class="photo-controls js-only">
     <button type="button" aria-label="Previous photo" data-step="-1"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
 <path d="M4 12h16m-7-7 7 7-7 7"/>
 </svg></button>
-    <span role="status" aria-atomic="true">1 / 3</span>
+    <span role="status" aria-atomic="true">1 / 4</span>
     <button type="button" aria-label="Next photo" data-step="1"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
 <path d="M4 12h16m-7-7 7 7-7 7"/>
 </svg></button>
@@ -116,11 +134,11 @@ Teaching        </a>
         <div class="training">
           <div>
             <h3>Mentoring and facilities</h3>
-            <p>Students develop research questions with their advisor and use the lab’s <a href="/activities/#student-life">computing and robotics facilities</a>.</p>
+            <p>Students develop research questions with their advisor and use the lab’s <a href="/#facilities">computing and robotics facilities</a>.</p>
           </div>
           <div>
             <h3>Academic exchange</h3>
-            <p>Students lead seminars, meet visiting researchers and receive support to present their work at conferences such as ASE and ICSE.</p>
+            <p>Students <a href="/activities/#student-life">lead seminars and meet visiting researchers</a>. We support student presentations at conferences such as ASE and ICSE.</p>
           </div>
           <div>
             <h3>Other openings</h3>

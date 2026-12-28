@@ -95,9 +95,14 @@ function setupGallery(gallery) {
   const status = gallery.querySelector('[role="status"]');
   let width = strip.clientWidth;
   let selected = 0;
-  function show(index) {
+  function show(index, animate = false) {
     const next = (index + photos.length) % photos.length;
-    strip.scrollLeft = photos[next].offsetLeft - photos[0].offsetLeft;
+    const smooth = animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    strip.scrollTo({
+      left: photos[next].offsetLeft - photos[0].offsetLeft,
+      behavior: smooth ? 'smooth' : 'instant'
+    });
+    return next;
   }
   function current() {
     const index = Math.round(strip.scrollLeft / strip.clientWidth);
@@ -106,18 +111,21 @@ function setupGallery(gallery) {
   function announce() {
     if (strip.clientWidth !== width) return;
     selected = current();
+    photos.forEach((photo, i) => {
+      photo.querySelector('a').tabIndex = i === selected ? 0 : -1;
+    });
     status.textContent = (selected + 1) + ' / ' + photos.length;
     status.setAttribute('aria-label', status.textContent + ' ' + photos[selected].querySelector('figcaption').textContent);
   }
   gallery.querySelectorAll('[data-step]').forEach(button => {
-    button.addEventListener('click', () => show(current() + Number(button.dataset.step)));
+    button.addEventListener('click', () => show(current() + Number(button.dataset.step), true));
   });
   gallery.addEventListener('keydown', event => {
     if (strip.scrollWidth <= strip.clientWidth) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    show(current() + (event.key === 'ArrowLeft' ? -1 : 1));
-    if (strip.contains(event.target)) photos[current()].querySelector('a').focus({preventScroll:true});
+    const next = show(current() + (event.key === 'ArrowLeft' ? -1 : 1));
+    if (strip.contains(event.target)) photos[next].querySelector('a').focus({preventScroll:true});
   });
   // A resize during a swipe can leave the old pixel offset between slides.
   function resize() {
@@ -127,6 +135,11 @@ function setupGallery(gallery) {
   }
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(strip);
   else window.addEventListener('resize', resize);
+  strip.addEventListener('viewer-close', event => {
+    show(event.detail);
+    announce();
+    photos[selected].querySelector('a').focus({preventScroll: true});
+  });
   strip.addEventListener('scroll', announce, {passive: true});
   announce();
 }
@@ -171,6 +184,7 @@ function setupViewer(dialog) {
     button.addEventListener('click', () => show(index + Number(button.dataset.step)));
   });
   dialog.addEventListener('keydown', event => {
+    if (photos.length < 2) return;
     if (event.key === 'ArrowLeft') show(index - 1);
     if (event.key === 'ArrowRight') show(index + 1);
   });
@@ -180,13 +194,16 @@ function setupViewer(dialog) {
   }, {passive: true});
   image.addEventListener('touchcancel', () => { start = null; });
   image.addEventListener('touchend', event => {
-    if (!start || event.touches.length) return;
+    if (photos.length < 2 || !start || event.touches.length) return;
     const dx = event.changedTouches[0].clientX - start.clientX;
     const dy = event.changedTouches[0].clientY - start.clientY;
     if (Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.5)) show(index + (dx < 0 ? 1 : -1));
     start = null;
   });
-  dialog.addEventListener('close', () => image.removeAttribute('src'));
+  dialog.addEventListener('close', () => {
+    image.removeAttribute('src');
+    photos[index].closest('.photo-strip')?.dispatchEvent(new CustomEvent('viewer-close', {detail: index}));
+  });
   dialog.querySelector('.close-viewer').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();

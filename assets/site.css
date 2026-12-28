@@ -146,10 +146,25 @@ details[open] > summary .icon { transform: rotate(180deg); }
 .js .photo-strip::-webkit-scrollbar { display: none; }
 .lab-photo { margin: 0; flex: 0 0 100%; scroll-snap-align: start; min-width: 0; }
 .lab-photo a, .portrait-frame { display: block; flex: none; }
-.lab-photo a { cursor: zoom-in; outline-offset: -3px; }
+.lab-photo a { position: relative; cursor: zoom-in; outline-offset: -3px; }
 [data-theme="dark"] main img { outline: 1px solid var(--rule); outline-offset: -1px; }
 .lab-photo img, .event-photo img, .portrait { display: block; width: 100%; height: auto; }
-.lab-photo img { aspect-ratio: 1024 / 424; object-fit: cover; object-position: center 66%; }
+.lab-photo img { aspect-ratio: 16 / 9; object-fit: cover; object-position: center 60%; }
+.lab-photo img[src$="high-performance-servers.jpg"] { object-position: center 88%; }
+.expand-photo {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: white;
+  background: rgb(8 14 22 / 66%);
+  border-radius: 4px;
+}
+a:is(:focus-visible, :hover) .expand-photo { background: var(--title); color: var(--paper); }
+.expand-photo .icon { width: 17px; height: 17px; }
 .lab-photo figcaption { font-size: 13px; padding: 10px 0 3px; color: var(--muted); }
 .js .lab-gallery:has(.photo-controls) figcaption { padding-right: 108px; }
 .photo-controls { position: absolute; right: -6px; bottom: -5px; display: flex; align-items: center; color: var(--text); font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -200,6 +215,8 @@ details[open] > summary .icon { transform: rotate(180deg); }
 .contact-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 530; }
 .lab-lead { display: flex; gap: 18px; align-items: center; margin-block: 9px; }
 .lab-lead .portrait-frame { width: 94px; }
+.portrait-frame { overflow: hidden; aspect-ratio: 1; }
+.portrait-frame .portrait { height: 100%; object-fit: cover; object-position: 50% 14%; transform: scale(1.6); transform-origin: 42% center; }
 .lab-lead h3 { font: 600 22px/1.3 var(--heading); }
 .lab-lead p { color: var(--muted); font-size: 14px; text-wrap: balance; }
 .lab-lead .text-link { margin-top: 8px; font-size: 13.5px; }
@@ -355,65 +372,64 @@ details[open] > summary .icon { transform: rotate(180deg); }
 .semester-list li:not(:last-child) { margin-right: .28em; }
 .semester-list li:not(:last-child) time::after { content: ","; }
 #by-course summary { min-height: 30px; }
-/* Activity albums and news */
+/* Lab life */
+.activities .page-heading { margin-bottom: 18px; }
+.seminar-feature { display: grid; grid-template-columns: 44% minmax(0, 1fr); align-items: center; gap: 3.5%; }
+.seminar-feature figure { margin: 0; }
+.seminar-feature figcaption { margin-top: 7px; color: var(--muted); font-size: 13px; }
+.seminar-feature figure img { aspect-ratio: 4 / 3; }
+.seminar-list:only-child { grid-column: 1 / -1; }
 .student-life {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
-  margin-block: 18px 30px;
+  margin-block: 26px 32px;
+  padding-top: 25px;
+  border-top: 1px solid var(--rule);
 }
 .event-photo { display: block; position: relative; cursor: zoom-in; outline-offset: 3px; }
 .event-photo img { aspect-ratio: 8 / 5; object-fit: cover; object-position: center 60%; }
-.photo-count {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  right: 9px;
-  bottom: 9px;
-  background: rgb(12 19 29 / 82%);
-  color: white;
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 12.5px;
-  font-weight: 500;
-}
+.album-label { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 10px; color: var(--ink); font: 600 22px/1.25 var(--heading); letter-spacing: -.025em; }
+.album .event-photo { text-decoration: none; }
+.album .event-photo:is(:hover, :focus-visible) .album-label { color: var(--accent); }
+.album .event-photo:is(:hover, :focus-visible) .photo-count { text-decoration: underline; text-underline-offset: 3px; }
+.photo-count { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font: 500 13px/1.4 Inter, sans-serif; letter-spacing: normal; }
+.photo-count .icon { width: 16px; height: 16px; }
 .photo-index { font-size: 14px; margin-top: 6px; }
 .photo-index a { display: block; }
-.album h2 { font-size: 23px; }
-.album .event-photos { margin-bottom: 12px; }
 .event p { margin-top: 5px; font-size: 14.5px; line-height: 1.55; text-wrap: pretty; }
-.report {
-  display: grid;
-  grid-template-columns: 16% minmax(0, 1fr) 19%;
-  gap: 0 2.5%;
-  padding-block: 18px;
-}
+.report { display: grid; grid-template-columns: 17% minmax(0, 1fr); gap: 0 2.5%; padding-block: 18px; }
+.report:has(.event-photos) { grid-template-columns: 17% minmax(0, 1fr) 19%; }
 .report + .report { border-top: 1px solid var(--rule); }
 .report:last-child { padding-bottom: 0; }
-.past-news { border-top: 1px solid var(--rule); padding-top: 12px; font-size: 14px; }
+.seminar-list .report { display: block; padding-top: 13px; }
+.seminar-list .byline { margin-bottom: 4px; }
+.seminar-list .event-photos { margin-top: 10px; max-width: 220px; }
+.past-news { border-top: 1px solid var(--rule); padding-top: 12px; font-size: 14px; margin-top: 16px; }
 .report .event-photos { align-self: center; }
 .byline { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 13px; }
-.byline time { color: var(--brand); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.byline time { color: var(--brand); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .report h3 { font-size: 17px; text-wrap: pretty; }
 .event :is(h2, h3) a { color: var(--title); }
 .event :is(h2, h3) [lang] { font-family: Inter, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: .96em; color: inherit; margin: 0; }
-.event small, .event .speaker { font-size: 13.5px; color: var(--muted); }
+.event .speaker { font-size: 13.5px; color: var(--muted); }
 .speaker strong { color: var(--ink); font-weight: 600; }
-.event .icon { width: .98em; height: .98em; vertical-align: -.08em; }
+.event h3 .icon { width: .98em; height: .98em; margin-left: .2em; vertical-align: -.08em; }
 
 /* Shared, on-demand photo viewer */
 .viewer { padding: 0; border: 0; width: min(96vw, 1024px); max-width: 96vw; max-height: 96dvh; background: var(--paper); color: var(--text); }
 .viewer::backdrop { background: rgb(8 14 22 / 84%); }
 body:has(.viewer[open]) { overflow: hidden; }
 .viewer-image { background: #0b0f14; }
-.viewer-image img { display: block; width: 100%; max-height: calc(94dvh - 82px); object-fit: contain; touch-action: pan-y pinch-zoom; }
+.viewer-image img { display: block; width: 100%; height: min(72vw, 768px, 94dvh - 82px); object-fit: contain; touch-action: pan-y pinch-zoom; }
+.viewer:has(.viewer-nav[hidden]) .viewer-image img,
+body:has(.lab-gallery) .viewer .viewer-image img { height: auto; max-height: calc(94dvh - 130px); }
 .viewer-tools, .viewer-nav { display: flex; align-items: center; }
 .viewer-tools { gap: 5px 18px; padding: 4px 8px; font-size: 14px; }
 .viewer-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .viewer-tools button { display: grid; place-items: center; min-width: 44px; min-height: 44px; outline-offset: -3px; }
 .viewer-tools [data-step="-1"] .icon { transform: rotate(180deg); }
-.close-viewer { margin-left: auto; padding-inline: 10px; }
+.close-viewer { flex: none; margin-left: auto; padding-inline: 10px; }
 footer { padding-block: 14px 18px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
 footer, .footer-links { display: flex; justify-content: space-between; gap: 10px; }
 address { font-style: normal; }
@@ -430,7 +446,8 @@ address a { display: inline-block; margin: 2px 12px 0 0; }
   #theme { margin-left: 10px; }
   .lab-details { grid-template-columns: 59% 37%; column-gap: 4%; }
   .student-life { gap: 16px; }
-  .album h2 { font-size: 21px; }
+  .album-label { font-size: 19px; }
+  .seminar-feature { grid-template-columns: 41% minmax(0, 1fr); }
   .lab-feature { grid-template-columns: 52% minmax(0, 1fr); }
   .lab-feature .lab-gallery { align-self: center; }
   .lab-lead p { font-size: 13px; }
@@ -442,6 +459,8 @@ address a { display: inline-block; margin: 2px 12px 0 0; }
   .paper-group .paper-info { grid-template-columns: 81px minmax(0, 1fr); }
 }
 @media (min-width: 681px) and (max-width: 930px) {
+  .album-label { font-size: 18px; }
+  .photo-count { font-size: 12px; gap: 3px; }
   .overview p { font-size: 14px; line-height: 1.45; }
   .overview p + p { font-size: 13.5px; }
   .recruitment { column-gap: 14px; padding-inline: 14px; }
@@ -475,25 +494,18 @@ address a { display: inline-block; margin: 2px 12px 0 0; }
   .home, .content { padding-block: 17px 22px; }
   .home { gap: 22px; }
   .activities .page-heading { align-items: center; }
-  .student-life { grid-template-columns: 1fr; margin-block: 18px 24px; }
-  .album { display: grid; grid-template-columns: min(36%, 172px) minmax(0, 1fr); align-items: start; gap: 14px; }
-  .album .event-photos { margin: 0; }
-  .album > div:only-child { grid-column: 1 / -1; }
-  .album .event-photo img { aspect-ratio: 6 / 5; }
-  .album h2 { font-size: 20px; }
-  .album p { font-size: 13.5px; line-height: 1.45; }
-  .photo-count { bottom: 5px; right: 5px; font-size: 11.5px; padding: 2px 5px; }
-  .report { grid-template-columns: minmax(0, 1fr) 28%; gap: 6px 12px; padding-block: 16px; }
-  .report .byline { grid-column: 1 / -1; flex-direction: row; gap: 12px; align-items: baseline; flex-wrap: wrap; }
-  .story { grid-column: 1 / -1; }
-  .report .event-photos { grid-area: 2 / 2; align-self: start; }
-  .report .event-photo img { aspect-ratio: 4 / 3; }
-  .report:has(.event-photos) .story { display: contents; }
-  .story p, .story small { grid-column: 1 / -1; margin-top: 0; }
+  .seminar-feature { display: flex; flex-direction: column; gap: 15px; align-items: stretch; }
+  .seminar-feature figure img { aspect-ratio: 16 / 10; }
+  .student-life { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-block: 22px 25px; padding-top: 22px; }
+  .album-label { font-size: 22px; }
+  .album .event-photo img { aspect-ratio: 16 / 9; }
+  .report, .report:has(.event-photos) { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 16px; }
+  .report .byline { flex-direction: row; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .report .event-photos { margin-top: 6px; }
   .report h3 { font-size: 16px; }
   .viewer-tools { flex-wrap: wrap; }
-  .viewer-caption { order: -1; flex: 1 0 100%; padding: 6px 8px 0; }
-  .viewer-image img { max-height: calc(94dvh - 120px); }
+  .viewer-nav:not([hidden]) + .viewer-caption { order: -1; flex: 1 0 100%; padding: 6px 8px 0; }
+  .viewer-image img { height: min(123vw, 94dvh - 134px); }
   .teaching .page-heading { margin-bottom: 18px; }
   .course-search { display: grid; gap: 4px; margin-bottom: 8px; }
   .course-search input { font-size: 16px; }
@@ -514,8 +526,7 @@ address a { display: inline-block; margin: 2px 12px 0 0; }
   .lab-feature .lab-gallery { align-self: stretch; }
   .lab-feature { display: flex; flex-direction: column; align-items: stretch; gap: 13px; }
   .lab-intro h1 { font-size: clamp(26px, 7.5vw, 33px); margin-bottom: 13px; }
-  .lab-photo img { aspect-ratio: 1024 / 424; object-fit: cover; object-position: center 66%; }
-.lab-photo figcaption { font-size: 12px; }
+  .lab-photo figcaption { font-size: 12px; }
   .photo-controls { bottom: -6px; }
   .recruitment { grid-template-columns: minmax(0, 1fr); margin-top: 14px; padding: 12px 14px; }
   .recruitment h2 { font-size: 21px; }
