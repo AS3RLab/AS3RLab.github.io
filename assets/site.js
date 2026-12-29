@@ -152,6 +152,13 @@ root.classList.add('js');
 function setupViewer(dialog) {
   if (!dialog?.showModal) return;
   const image = dialog.querySelector('img');
+  const stage = image.parentElement;
+  function finishLoading() {
+    stage.removeAttribute('aria-busy');
+    stage.style.backgroundImage = '';
+  }
+  image.addEventListener('load', finishLoading);
+  image.addEventListener('error', finishLoading);
   const counter = dialog.querySelector('.viewer-count');
   const caption = dialog.querySelector('.viewer-caption');
   const nav = dialog.querySelector('.viewer-nav');
@@ -160,8 +167,14 @@ function setupViewer(dialog) {
   function show(next) {
     index = (next + photos.length) % photos.length;
     const link = photos[index];
-    image.alt = link.dataset.alt || link.querySelector('img').alt;
+    // Display the cached cover immediately while the high-resolution image loads.
+    const cover = link.querySelector('img');
+    stage.style.backgroundImage = cover ? 'url("' + cover.src + '")' : '';
+    stage.setAttribute('aria-busy', 'true');
+    image.style.aspectRatio = cover ? cover.getAttribute('width') + ' / ' + cover.getAttribute('height') : '';
+    image.alt = link.dataset.alt || cover.alt;
     image.src = link.href;
+    if (image.complete) finishLoading();
     dialog.querySelector('.original').href = link.href;
     counter.textContent = (index + 1) + ' / ' + photos.length;
     caption.textContent = link.dataset.caption;
@@ -202,6 +215,7 @@ function setupViewer(dialog) {
     start = null;
   });
   dialog.addEventListener('close', () => {
+    finishLoading();
     image.removeAttribute('src');
     photos[index].closest('.photo-strip')?.dispatchEvent(new CustomEvent('viewer-close', {detail: index}));
   });

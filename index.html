@@ -15,14 +15,14 @@
   <link rel="canonical" href="https://as3r-lab.com/">
   <link rel="icon" type="image/png" href="/assets/img/about.png?v=3">
   <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif.woff2?v=2" as="font" type="font/woff2" crossorigin>
   <script>
     try {
       if (localStorage.getItem('as3r-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=30">
-  <script src="/assets/site.js?v=25" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=31">
+  <script src="/assets/site.js?v=26" defer></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
@@ -40,10 +40,10 @@ Members        </a>
         <a href="/publications/">
           <span class="wide-label">Publications</span><span class="short-label">Papers</span>
         </a>
-        <a href="/activities/">
-Lab life        </a>
         <a href="/teaching/">
 Teaching        </a>
+        <a href="/activities/">
+Lab life        </a>
       </nav>
       <button type="button" id="theme" class="js-only" aria-label="Dark mode" aria-pressed="false">
         <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
@@ -67,7 +67,7 @@ Teaching        </a>
   <div class="photo-strip photo-set">
     <figure class="lab-photo">
       <a data-caption="Robotic arm testbeds" href="/assets/img/robot-arms.jpg" aria-label="Open full-size photo of Robotic arm testbeds">
-        <img src="/assets/img/robot-arms.jpg" width="1024" height="768" alt="Two robotic arms in separate safety enclosures at AS3R Lab">
+        <img src="/assets/img/robot-arms-eaba3d49bf9c.webp" decoding="async" width="1024" height="768" alt="Two robotic arms in separate safety enclosures at AS3R Lab" fetchpriority="high">
         <span class="expand-photo"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
 <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
 </svg></span>
@@ -76,7 +76,7 @@ Teaching        </a>
     </figure>
     <figure class="lab-photo">
       <a data-caption="3D printers and workstations" href="/assets/img/printing.jpg" aria-label="Open full-size photo of 3D printers and workstations">
-        <img src="/assets/img/printing.jpg" width="1024" height="768" alt="Two 3D printers with filament spools and adjacent workstations" loading="lazy">
+        <img src="/assets/img/printing-7424203a2d2b.webp" decoding="async" width="1024" height="768" alt="Two 3D printers with filament spools and adjacent workstations" loading="lazy" fetchpriority="low">
         <span class="expand-photo"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
 <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
 </svg></span>
@@ -85,7 +85,7 @@ Teaching        </a>
     </figure>
     <figure class="lab-photo">
       <a data-caption="Student workspace" href="/assets/img/student-workspace.jpg" aria-label="Open full-size photo of Student workspace">
-        <img src="/assets/img/student-workspace.jpg" width="1024" height="768" alt="Rows of desks and monitors in the shared student office." loading="lazy">
+        <img src="/assets/img/student-workspace-351f3ceede8d.webp" decoding="async" width="1024" height="768" alt="Rows of desks and monitors in the shared student office." loading="lazy" fetchpriority="low">
         <span class="expand-photo"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
 <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
 </svg></span>
@@ -94,7 +94,7 @@ Teaching        </a>
     </figure>
     <figure class="lab-photo">
       <a data-caption="High-performance servers" href="/assets/img/high-performance-servers.jpg" aria-label="Open full-size photo of High-performance servers">
-        <img src="/assets/img/high-performance-servers.jpg" width="1024" height="768" alt="A row of server racks in the computing facility at ShanghaiTech." loading="lazy">
+        <img src="/assets/img/high-performance-servers-488530536136.webp" decoding="async" width="1024" height="768" alt="A row of server racks in the computing facility at ShanghaiTech." loading="lazy" fetchpriority="low">
         <span class="expand-photo"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
 <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
 </svg></span>
@@ -103,7 +103,7 @@ Teaching        </a>
     </figure>
     <figure class="lab-photo">
       <a data-caption="ShanghaiTech University" href="/assets/img/shanghaitech-lake.webp" aria-label="Open full-size photo of ShanghaiTech University">
-        <img src="/assets/img/shanghaitech-lake.webp" width="1700" height="815" alt="White campus buildings reflected in the lake at ShanghaiTech University." loading="lazy">
+        <img src="/assets/img/shanghaitech-lake-8f09c2182d3b.webp" decoding="async" width="1700" height="815" alt="White campus buildings reflected in the lake at ShanghaiTech University." loading="lazy" fetchpriority="low">
         <span class="expand-photo"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
 <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
 </svg></span>
@@ -175,7 +175,7 @@ Teaching        </a>
       </div>
       <div class="lab-lead" id="yuqi-chen">
         <a class="portrait-frame" href="/assets/img/yuqi.jpeg" aria-label="View full-size photo of Yuqi Chen">
-          <img class="portrait" src="/assets/img/yuqi.jpeg" width="1080" height="1440" alt="Yuqi Chen">
+          <img class="portrait" src="/assets/img/yuqi-4164acb9a921.webp" decoding="async" loading="lazy" width="1080" height="1440" alt="Yuqi Chen">
         </a>
         <div>
           <h3>Yuqi Chen <span lang="zh-Hans">陈宇奇</span></h3>
