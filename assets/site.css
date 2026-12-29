@@ -103,8 +103,7 @@ details[open] > summary .icon { transform: rotate(180deg); }
 .header-inner, .identity, #navigation { display: flex; align-items: center; }
 .header-inner { min-height: calc(var(--header-height) - 4px); }
 .identity { white-space: nowrap; line-height: 1.2; }
-.brand img { width: 157px; display: block; height: auto; }
-[data-theme="dark"] .brand img { filter: brightness(0) invert(96%); }
+.brand img { width: 183px; display: block; height: auto; }
 .university { border-left: 1px solid var(--rule); color: var(--muted); padding-left: 15px; margin-left: 15px; font-size: 14px; }
 #navigation { margin-left: auto; align-self: stretch; gap: clamp(20px, 2.5vw, 35px); }
 #navigation a {
@@ -448,7 +447,7 @@ address a { display: inline-block; margin: 2px 12px 0 0; }
   .lab-details { grid-template-columns: 59% 37%; column-gap: 4%; }
   .student-life { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
   .album-label { font-size: 19px; }
-  .brand img { width: 135px; }
+  .brand img { width: 155px; }
   .lab-feature { grid-template-columns: 52% minmax(0, 1fr); }
   .lab-feature .lab-gallery { align-self: center; }
   .lab-lead p { font-size: 13px; }
@@ -552,7 +551,7 @@ address a { display: inline-block; margin: 2px 12px 0 0; }
   .supervisor .portrait-frame { float: left; margin: 0 16px 12px 0; width: 90px; }
   .supervisor .profile-links { display: flex; clear: both; margin-top: 12px; gap: 8px 16px; }
   .biography { clear: both; }
-  .brand img { width: 136px; }
+  .brand img { width: clamp(105px, 100vw - 226px, 155px); }
   .lab-details { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
   .overview p { font-size: 15px; }
   .overview p + p { margin-top: 5px; font-size: 14px; }
@@ -584,7 +583,6 @@ address a { display: inline-block; margin: 2px 12px 0 0; }
 }
 @media (max-width: 360px) {
   .contact-link .icon { display: none; }
-  .brand img { width: 102px; }
   .viewer-tools { font-size: 12px; column-gap: 3px; }
   .viewer-tools .original { font-size: 12px; }
   .close-viewer { padding-inline: 6px; }
@@ -593,17 +591,19 @@ address a { display: inline-block; margin: 2px 12px 0 0; }
   .activities .page-heading h1 { font-size: 26px; }
 }
 
-@media (max-width: 375px) {
+@media (max-width: 410px) {
   .university { font-size: 12px; margin-left: 7px; padding-left: 7px; }
+}
+@media (max-width: 375px) {
   #navigation .wide-label { display: none; }
   #navigation .short-label { display: inline; }
   #navigation a { padding-inline: 0; }
   .activities .page-heading .text-link { font-size: 12px; }
 }
 
-@media (max-width: 335px) {
+@media (max-width: 350px) {
   .university { display: none; }
-  .brand img { width: 130px; }
+  .brand img { width: 155px; }
 }
 
 @media print {
