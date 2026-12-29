@@ -13,7 +13,7 @@
     {"@context": "https://schema.org", "@type": "ResearchOrganization", "alternateName": "AS3R Lab", "email": "chenyq@shanghaitech.edu.cn", "member": {"@type": "Person", "alternateName": "\u9648\u5b87\u5947", "jobTitle": "Assistant Professor", "name": "Yuqi Chen", "sameAs": ["https://scholar.google.com/citations?user=51itJEEAAAAJ\u0026hl=en", "https://dblp.org/pid/154/2128.html"], "url": "https://as3r-lab.com/members/#supervisor"}, "name": "Advanced System Safety and Security Research Lab", "parentOrganization": {"@type": "Organization", "name": "Systems and Security Center", "parentOrganization": {"@type": "Organization", "name": "School of Information Science and Technology", "parentOrganization": {"@type": "CollegeOrUniversity", "name": "ShanghaiTech University", "url": "https://www.shanghaitech.edu.cn/"}, "url": "https://sist.shanghaitech.edu.cn/"}, "url": "https://ssc.sist.shanghaitech.edu.cn/"}, "url": "https://as3r-lab.com/"}
   </script>
   <link rel="canonical" href="https://as3r-lab.com/">
-  <link rel="icon" type="image/png" href="/assets/img/about.png">
+  <link rel="icon" type="image/png" href="/assets/img/about.png?v=2">
   <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -21,15 +21,15 @@
       if (localStorage.getItem('as3r-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=28">
-  <script src="/assets/site.js?v=24" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=29">
+  <script src="/assets/site.js?v=25" defer></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
   <header class="header">
     <div class="wrap header-inner">
       <div class="identity">
-        <a class="brand" href="/">AS3R Lab</a>
+        <a class="brand" href="/"><img src="/assets/img/as3r-lab.png" width="840" height="168" alt="AS3R Lab"></a>
         <a class="university" href="https://www.shanghaitech.edu.cn/">ShanghaiTech University</a>
       </div>
       <nav aria-label="Main" id="navigation">
@@ -101,12 +101,21 @@ Teaching        </a>
       </a>
       <figcaption>High-performance servers</figcaption>
     </figure>
+    <figure class="lab-photo">
+      <a data-caption="ShanghaiTech University" href="/assets/img/shanghaitech-lake.webp" aria-label="Open full-size photo of ShanghaiTech University">
+        <img src="/assets/img/shanghaitech-lake.webp" width="1700" height="815" alt="White campus buildings reflected in the lake at ShanghaiTech University." loading="lazy">
+        <span class="expand-photo"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+</svg></span>
+      </a>
+      <figcaption>ShanghaiTech University</figcaption>
+    </figure>
   </div>
   <div class="photo-controls js-only">
     <button type="button" aria-label="Previous photo" data-step="-1"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
 <path d="M4 12h16m-7-7 7 7-7 7"/>
 </svg></button>
-    <span role="status" aria-atomic="true">1 / 4</span>
+    <span role="status" aria-atomic="true">1 / 5</span>
     <button type="button" aria-label="Next photo" data-step="1"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
 <path d="M4 12h16m-7-7 7 7-7 7"/>
 </svg></button>
@@ -243,6 +252,9 @@ Teaching        </a>
 </svg></button>
     </div>
     <span class="viewer-caption" role="status" aria-atomic="true"></span>
+    <a class="original" target="_blank" rel="noopener">Full size <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 19 19 5M6 5h13v13"/>
+</svg></a>
     <button type="button" class="close-viewer" autofocus>Close</button>
   </div>
 </dialog>

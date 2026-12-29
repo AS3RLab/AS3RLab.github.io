@@ -162,6 +162,7 @@ function setupViewer(dialog) {
     const link = photos[index];
     image.alt = link.dataset.alt || link.querySelector('img').alt;
     image.src = link.href;
+    dialog.querySelector('.original').href = link.href;
     counter.textContent = (index + 1) + ' / ' + photos.length;
     caption.textContent = link.dataset.caption;
   }
